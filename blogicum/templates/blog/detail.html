@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ post.location.name }}. {{ post.pub_date|date:"d E Y" }}{% endblock %}
+{% block content %}
+  <div class="container py-5">
+    <article>
+      <ul>
+        <li>
+          Место: {% if post.location and post.location.is_published %}{{ post.location.name }}{% else %}Планета Земля{% endif %}
+        </li>
+        <li>
+          Дата: {{ post.pub_date|date:"d E Y" }}
+        </li>
+        <li>
+          Категория: <a href="{% url 'blog:category_posts' post.category.slug %}">{{ post.category.title }}</a>
+        </li>
+      </ul>
+      <p>
+        {{ post.title }}
+      </p>
+      <p>
+        {{ post.text|linebreaksbr }}
+      </p>
+    </article>
+  </div>
+{% endblock %}

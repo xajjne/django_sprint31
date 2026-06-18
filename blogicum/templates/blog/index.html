@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Лента записей{% endblock %}
+{% block nav_index %}active{% endblock %}
+{% block content %}
+  <div class="container py-5">
+    <h1>Лента записей</h1>
+    {% for post in post_list %}
+      <hr>
+      <article>
+        <ul>
+          <li>
+            Место: {% if post.location and post.location.is_published %}{{ post.location.name }}{% else %}Планета Земля{% endif %}
+          </li>
+          <li>
+            Дата: {{ post.pub_date|date:"d E Y" }}
+          </li>
+          <li>
+            Категория: <a href="{% url 'blog:category_posts' post.category.slug %}">{{ post.category.title }}</a>
+          </li>
+        </ul>
+        <p>
+          {{ post.title }}
+        </p>
+        <!-- Первые 10 слов -->
+        <p>
+          {{ post.text|truncatewords:10 }}
+        </p>
+        <a href="{% url 'blog:post_detail' post.id %}">Читать полный текст</a>
+      </article>
+    {% endfor %}
+  </div>
+{% endblock %}
